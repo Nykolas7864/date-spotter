@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DATE SPOTTER — WARM LIGHT + EMERALD DESIGN SYSTEM
+   ============================================================ */
+
+@theme {
+  --color-bg: #f8faf9;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f0f7f2;
+  --color-border: #d1e6d9;
+
+  --color-primary: #16a34a;
+  --color-primary-hover: #15803d;
+  --color-primary-muted: #bbf7d0;
+
+  --color-accent-light: #065f46;
+  --color-accent-pale: #d1fae5;
+
+  --color-text-primary: #1a2e23;
+  --color-text-secondary: #4b7a5e;
+  --color-text-muted: #9cb8a8;
+}
+
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  min-height: 100vh;
+}
+
+/* ============================================================
+   GLASS MORPHISM UTILITY (light frosted glass)
+   ============================================================ */
+
+.glass {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(22, 163, 74, 0.06);
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes score-fill {
+  from {
+    width: 0%;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 2px 8px rgba(22, 163, 74, 0.08);
+  }
+  50% {
+    box-shadow: 0 4px 16px rgba(22, 163, 74, 0.16);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    #f0f7f2 25%,
+    #d1fae5 50%,
+    #f0f7f2 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+.animate-score-fill {
+  animation: score-fill 0.8s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Staggered delays for result cards */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* ============================================================
+   SCORE BAR GRADIENT
+   ============================================================ */
+
+/* Date Score — emerald green */
+.score-gradient-date {
+  background: linear-gradient(90deg, #bbf7d0, #22c55e, #16a34a);
+}
+
+/* Vibe Match — teal/cyan */
+.score-gradient-vibe {
+  background: linear-gradient(90deg, #a5f3fc, #06b6d4, #0891b2);
+}
+
+/* ============================================================
+   SCROLLBAR STYLING
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
